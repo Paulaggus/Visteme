@@ -1,0 +1,22 @@
+{
+ "name": "¿Qué me pongo?",
+ "short_name": "Mi armario",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fde6ee",
+ "theme_color": "#fde6ee",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
