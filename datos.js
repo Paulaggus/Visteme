@@ -47,6 +47,7 @@ const BASE=[
 [2745,'collar','Colgante con la C','dorado',0,1,5,''],
 [2746,'collar','Colgante de puzle','rojo',0,1,3,'']
 ].map(([n,tipo,nombre,color,calor,min,max,et,grupo])=>({id:'b'+n,base:true,img:'ropa/'+n+'.webp',tipo,nombre,color,calor,min,max,et:et.split(' ').filter(Boolean),grupo}));
+const CORTO={blusa:'Camiseta o blusa',jersey:'Jersey o sudadera',abajo:'Pantalón o falda',peto:'Peto',vestido:'Vestido',capa:'Rebeca o chaleco',abrigo:'Chaqueta',zapatos:'Zapatos',bolso:'Bolso',bufanda:'Bufanda',cinturon:'Cinturón',pendientes:'Pendientes',collar:'Collar',pulsera:'Pulsera'};
 const OCASIONES=[['vuelta','Dar una vuelta',2],['clase','Clase',2],['cumple','Un cumpleaños',4],['familia','Comida familiar',3],['cine','Cine o merienda',3],['especial','Celebración especial',5],['deporte','Hacer deporte',1],['casa','Estar en casa',1]];
 const EPOCAS=[['primavera','Primavera'],['verano','Verano'],['otono','Otoño'],['invierno','Invierno']];
 const TEMPS=[['calor','Hace calor',1],['templado','Se está bien',3],['fresco','Hace fresco',6],['frio','Hace mucho frío',9]];

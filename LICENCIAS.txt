@@ -1,0 +1,5 @@
+Componentes de terceros incluidos:
+- ONNX Runtime Web (Microsoft), licencia MIT: https://github.com/microsoft/onnxruntime
+- U2-Net, modelo u2netp (Xuebin Qin y otros), licencia Apache 2.0: https://github.com/xuebinqin/U-2-Net
+- MobileSAM (Chaoning Zhang y otros) y Segment Anything (Meta), licencia Apache 2.0: https://github.com/ChaoningZhang/MobileSAM
+- Tipografía Gabarito, licencia SIL OFL 1.1: https://fonts.google.com/specimen/Gabarito

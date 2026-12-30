@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap">
 <style>
+@font-face{font-family:Gabarito;src:url(letra/gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--rosa:#f79dbb;--palo:#edf5f9;--suave:#fcdce7;--claro:#f3f8fa;--tinta:#2e1a2b;--fresa:#c2185b;--fondo:#fde6ee;--mante:#fff0c4}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;color-scheme:light;background:var(--fondo);color:var(--tinta);font:17px/1.45 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip}
@@ -55,10 +55,13 @@ dialog .c{background:var(--claro)}dialog::backdrop{background:#2e1a2b99}dialog>d
 .cab{display:flex;justify-content:space-between;align-items:center;gap:10px}.cab h2{font-size:26px}
 .campo{display:grid;gap:6px;font-weight:600}.campo input:not([type=range]),.campo select{min-height:48px;border:2px solid #e3a9bf;border-radius:14px;padding:8px 12px;background:#fff;width:100%;font-weight:400}
 input[type=range]{accent-color:var(--fresa);height:44px;width:100%}.prev{height:250px;background:var(--palo);border-radius:18px;display:grid;place-items:center}.prev canvas,.prev img{max-width:100%;max-height:250px}
+.ini .cama.corta{height:min(30vh,260px)}.empieza{display:grid;gap:12px}.empieza ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.empieza li{background:#fff;border-radius:16px;padding:10px 14px;line-height:1.25}.empieza li b{display:block;font-size:20px}.empieza li.ok{background:var(--mante)}
+#ed,.p2,#elige{display:grid;gap:14px}.trucos{margin:0;padding-inline-start:20px;display:grid;gap:4px}#est{font-weight:600;min-height:3em;background:var(--mante);border-radius:14px;padding:10px 14px;margin:0;display:flex;align-items:center}
+.ven{display:grid;place-items:center;background:var(--palo);border-radius:18px;overflow:hidden}.ven canvas{max-width:100%;max-height:46vh;display:block;cursor:crosshair}.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.modos .ch{text-align:center;padding:8px 6px;line-height:1.15;background:var(--suave);font-size:16px}.modos .ch[aria-pressed=true]{background:var(--fresa)}#ed .b.s{background:var(--suave)}#ed .fila{gap:8px}
 #t{position:fixed;inset:auto 16px 84px;margin:auto;max-width:480px;background:var(--tinta);color:#fff;border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:9}#t button{flex:none;min-height:44px;font-weight:800;text-decoration:underline}
 </style>
 <nav aria-label="Secciones"><button data-a="ir" data-v="inicio">Elegir</button><button data-a="ir" data-v="armario">Armario</button><button data-a="ir" data-v="favoritos">Favoritos</button></nav>
 <dialog id="d"><div id="dc"></div></dialog><div id="t" role="status" hidden></div>
-<input id="foto" type="file" accept="image/*" hidden><input id="copia" type="file" accept=".json,application/json" hidden>
-<script src="datos.js"></script><script src="motor.js"></script><script src="maniqui.js"></script><script src="app.js"></script><script>navigator.storage?.persist?.().catch(()=>{})</script>
+<input id="foto" type="file" accept="image/*" multiple hidden><input id="copia" type="file" accept=".json,application/json" hidden>
+<script src="datos.js"></script><script src="motor.js"></script><script src="maniqui.js"></script><script src="recorte.js"></script><script src="app.js"></script><script>navigator.storage?.persist?.().catch(()=>{})</script>
 </body></html>

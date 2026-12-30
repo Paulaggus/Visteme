@@ -1,6 +1,5 @@
 // Coloca las fotos de la ropa sobre un maniquí dibujado. Medidas en un lienzo de 100 x 200.
 const ESC=5,cacheM=new Map();
-// Ajustes a mano para fotos torcidas: x = centro del cuello, b = media anchura del cuerpo, g = giro en grados
 const AJUSTE={b2713:{x:0.5,b:0.3},b2714:{x:0.45,b:0.3},b2715:{x:0.49,b:0.3},b2717:{x:0.5,b:0.26},b2719:{x:0.46,b:0.3},b2720:{x:0.49,b:0.3},b2721:{x:0.51,b:0.29},b2722:{x:0.52,b:0.31},b2723:{x:0.5,b:0.285},b2724:{x:0.53,b:0.31},b2725:{x:0.45,b:0.34},b2726:{x:0.48,b:0.32},b2711:{x:0.5,b:0.47,cerrado:1},b2712:{x:0.46,b:0.28},b2716:{x:0.53,b:0.33},b2718:{x:0.45,b:0.29},b2727:{x:0.5,b:0.35},b2728:{x:0.49,b:0.28}};
 const cargaM=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const lienzo=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
@@ -15,7 +14,7 @@ const mediana=l=>l.length?[...l].sort((a,b)=>a-b)[l.length>>1]:0;
 function arriba(x,p,o,{medio,abre=0,y=33,min=0}){ // camisetas, jerséis, rebecas y abrigos
   let cx=o.x!=null?o.x*p.W:0,b=o.b!=null?o.b*p.W:0;
   if(!cx){const l=[];for(let y=Math.round(p.H*.5);y<p.H*.8;y+=3)for(const [i,j] of tramos(p,y))if(i<p.W/2&&j>p.W/2)l.push((i+j)/2);cx=mediana(l)||p.W/2}
-  if(!b){const l=[];for(let y=Math.round(p.H*.5);y<p.H*.85;y+=3)for(const [i,j] of tramos(p,y))if(i<cx&&j>cx)l.push((j-i)/2);b=Math.min(mediana(l)||p.W*.3,p.W/2)}
+  if(!b){const l=[];for(let y=Math.round(p.H*.5);y<p.H*.85;y+=3)for(const [i,j] of tramos(p,y))if(i<cx&&j>cx)l.push((j-i)/2);const f=p.W/p.H;b=Math.min(mediana(l)||p.W*.3,p.W*(f>1?.3:f>.85?.36:.46))}
   const k=medio/b,m=.5; // las mangas se acercan al cuerpo
   const L=Math.max(0,cx-b),R=Math.min(p.W,cx+b),alto=Math.max(min,p.H*k),trozo=(i,j,dx,w)=>j-i>.5&&x.drawImage(p.c,i,0,j-i,p.H,dx,y,w,alto);
   trozo(0,L,50-abre-medio-L*k*m,L*k*m+.15);trozo(R,p.W,50+abre+medio-.15,(p.W-R)*k*m+.15);
